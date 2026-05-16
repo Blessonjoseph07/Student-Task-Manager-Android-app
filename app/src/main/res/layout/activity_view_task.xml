@@ -62,6 +62,20 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/textPriority"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minWidth="86dp"
+                        android:paddingLeft="14dp"
+                        android:paddingTop="6dp"
+                        android:paddingRight="14dp"
+                        android:paddingBottom="6dp"
+                        android:textAlignment="center"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
                         android:id="@+id/textSubject"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

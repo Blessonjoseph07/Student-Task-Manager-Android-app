@@ -24,6 +24,7 @@ public class ViewTaskActivity extends AppCompatActivity {
     private TextView textDueDate;
     private TextView textDescription;
     private TextView textStatus;
+    private TextView textPriority;
     private MaterialButton buttonMarkCompleted;
     private int taskId;
     private int userId;
@@ -31,6 +32,7 @@ public class ViewTaskActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeHelper.applySavedTheme(this);
         super.onCreate(savedInstanceState);
 
         SharedPreferences preferences = getSharedPreferences(LoginActivity.PREFS_NAME, MODE_PRIVATE);
@@ -51,6 +53,7 @@ public class ViewTaskActivity extends AppCompatActivity {
         textDueDate = findViewById(R.id.textDueDate);
         textDescription = findViewById(R.id.textDescription);
         textStatus = findViewById(R.id.textStatus);
+        textPriority = findViewById(R.id.textPriority);
         buttonMarkCompleted = findViewById(R.id.buttonMarkCompleted);
         MaterialButton buttonEdit = findViewById(R.id.buttonEdit);
         MaterialButton buttonDelete = findViewById(R.id.buttonDelete);
@@ -113,6 +116,8 @@ public class ViewTaskActivity extends AppCompatActivity {
         textDueDate.setText("Due date: " + currentTask.getDueDate());
         textDescription.setText(currentTask.getDescription());
         textStatus.setText(currentTask.getStatus());
+        textPriority.setText(currentTask.getPriority() + " Priority");
+        applyPriorityStyle(currentTask);
 
         if (currentTask.isCompleted()) {
             textStatus.setTextColor(ContextCompat.getColor(this, R.color.completed));
@@ -133,6 +138,19 @@ public class ViewTaskActivity extends AppCompatActivity {
             loadTask();
         } else {
             Toast.makeText(this, "Could not update task", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void applyPriorityStyle(Task task) {
+        if (task.isHighPriority()) {
+            textPriority.setTextColor(ContextCompat.getColor(this, R.color.priority_high));
+            textPriority.setBackgroundResource(R.drawable.bg_priority_high);
+        } else if (task.isMediumPriority()) {
+            textPriority.setTextColor(ContextCompat.getColor(this, R.color.priority_medium));
+            textPriority.setBackgroundResource(R.drawable.bg_priority_medium);
+        } else {
+            textPriority.setTextColor(ContextCompat.getColor(this, R.color.priority_low));
+            textPriority.setBackgroundResource(R.drawable.bg_priority_low);
         }
     }
 

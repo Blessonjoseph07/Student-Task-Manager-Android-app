@@ -6,7 +6,9 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.DatePicker;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,11 +25,13 @@ public class AddTaskActivity extends AppCompatActivity {
     private TextInputEditText editTextSubject;
     private TextInputEditText editTextDescription;
     private TextInputEditText editTextDueDate;
+    private Spinner spinnerPriority;
     private DBHelper dbHelper;
     private int userId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeHelper.applySavedTheme(this);
         super.onCreate(savedInstanceState);
 
         SharedPreferences preferences = getSharedPreferences(LoginActivity.PREFS_NAME, MODE_PRIVATE);
@@ -45,7 +49,10 @@ public class AddTaskActivity extends AppCompatActivity {
         editTextSubject = findViewById(R.id.editTextSubject);
         editTextDescription = findViewById(R.id.editTextDescription);
         editTextDueDate = findViewById(R.id.editTextDueDate);
+        spinnerPriority = findViewById(R.id.spinnerPriority);
         MaterialButton buttonSaveTask = findViewById(R.id.buttonSaveTask);
+
+        setupPrioritySpinner();
 
         topAppBar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
@@ -74,6 +81,7 @@ public class AddTaskActivity extends AppCompatActivity {
         String subject = getText(editTextSubject);
         String description = getText(editTextDescription);
         String dueDate = getText(editTextDueDate);
+        String priority = spinnerPriority.getSelectedItem().toString();
 
         if (TextUtils.isEmpty(title)) {
             editTextTitle.setError("Title is required");
@@ -94,7 +102,7 @@ public class AddTaskActivity extends AppCompatActivity {
             description = "No description added.";
         }
 
-        long result = dbHelper.addTask(title, subject, description, dueDate, userId);
+        long result = dbHelper.addTask(title, subject, description, dueDate, priority, userId);
         if (result == -1) {
             Toast.makeText(this, "Could not save task", Toast.LENGTH_SHORT).show();
             return;
@@ -126,6 +134,14 @@ public class AddTaskActivity extends AppCompatActivity {
                 calendar.get(Calendar.DAY_OF_MONTH)
         );
         dialog.show();
+    }
+
+    private void setupPrioritySpinner() {
+        String[] priorities = {Task.PRIORITY_HIGH, Task.PRIORITY_MEDIUM, Task.PRIORITY_LOW};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, priorities);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerPriority.setAdapter(adapter);
+        spinnerPriority.setSelection(1);
     }
 
     private void redirectToLogin() {

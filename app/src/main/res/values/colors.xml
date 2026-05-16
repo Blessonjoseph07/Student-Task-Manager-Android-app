@@ -11,4 +11,13 @@
     <color name="pending">#C07800</color>
     <color name="danger">#B3261E</color>
     <color name="white">#FFFFFF</color>
+    <color name="divider">#E2E8F0</color>
+
+    <!-- Priority Colors -->
+    <color name="priority_high">#B3261E</color>
+    <color name="priority_medium">#C07800</color>
+    <color name="priority_low">#006064</color>
+    <color name="priority_high_bg">#FDE7E7</color>
+    <color name="priority_medium_bg">#FFF4E5</color>
+    <color name="priority_low_bg">#E0F7FA</color>
 </resources>

@@ -6,7 +6,9 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.DatePicker;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,6 +26,7 @@ public class UpdateTaskActivity extends AppCompatActivity {
     private TextInputEditText editTextSubject;
     private TextInputEditText editTextDescription;
     private TextInputEditText editTextDueDate;
+    private Spinner spinnerPriority;
     private MaterialCheckBox checkBoxCompleted;
     private DBHelper dbHelper;
     private int taskId;
@@ -31,6 +34,7 @@ public class UpdateTaskActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemeHelper.applySavedTheme(this);
         super.onCreate(savedInstanceState);
 
         SharedPreferences preferences = getSharedPreferences(LoginActivity.PREFS_NAME, MODE_PRIVATE);
@@ -50,8 +54,11 @@ public class UpdateTaskActivity extends AppCompatActivity {
         editTextSubject = findViewById(R.id.editTextSubject);
         editTextDescription = findViewById(R.id.editTextDescription);
         editTextDueDate = findViewById(R.id.editTextDueDate);
+        spinnerPriority = findViewById(R.id.spinnerPriority);
         checkBoxCompleted = findViewById(R.id.checkBoxCompleted);
         MaterialButton buttonUpdateTask = findViewById(R.id.buttonUpdateTask);
+
+        setupPrioritySpinner();
 
         topAppBar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
@@ -95,6 +102,7 @@ public class UpdateTaskActivity extends AppCompatActivity {
         editTextSubject.setText(task.getSubject());
         editTextDescription.setText(task.getDescription());
         editTextDueDate.setText(task.getDueDate());
+        spinnerPriority.setSelection(getPriorityIndex(task.getPriority()));
         checkBoxCompleted.setChecked(task.isCompleted());
     }
 
@@ -103,6 +111,7 @@ public class UpdateTaskActivity extends AppCompatActivity {
         String subject = getText(editTextSubject);
         String description = getText(editTextDescription);
         String dueDate = getText(editTextDueDate);
+        String priority = spinnerPriority.getSelectedItem().toString();
 
         if (TextUtils.isEmpty(title)) {
             editTextTitle.setError("Title is required");
@@ -124,7 +133,7 @@ public class UpdateTaskActivity extends AppCompatActivity {
         }
 
         String status = checkBoxCompleted.isChecked() ? Task.STATUS_COMPLETED : Task.STATUS_PENDING;
-        Task task = new Task(taskId, title, subject, description, dueDate, status, userId);
+        Task task = new Task(taskId, title, subject, description, dueDate, status, priority, userId);
 
         if (dbHelper.updateTask(task)) {
             Toast.makeText(this, "Task updated", Toast.LENGTH_SHORT).show();
@@ -171,6 +180,23 @@ public class UpdateTaskActivity extends AppCompatActivity {
                 calendar.get(Calendar.DAY_OF_MONTH)
         );
         dialog.show();
+    }
+
+    private void setupPrioritySpinner() {
+        String[] priorities = {Task.PRIORITY_HIGH, Task.PRIORITY_MEDIUM, Task.PRIORITY_LOW};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, priorities);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerPriority.setAdapter(adapter);
+    }
+
+    private int getPriorityIndex(String priority) {
+        if (Task.PRIORITY_HIGH.equalsIgnoreCase(priority)) {
+            return 0;
+        }
+        if (Task.PRIORITY_LOW.equalsIgnoreCase(priority)) {
+            return 2;
+        }
+        return 1;
     }
 
     private void redirectToLogin() {
