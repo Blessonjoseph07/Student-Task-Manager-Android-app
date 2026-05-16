@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#236B5A</color>
+    <color name="primary_dark">#184C42</color>
+    <color name="accent">#F4B740</color>
+    <color name="app_background">#F6F7FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="completed">#2E7D32</color>
+    <color name="pending">#C07800</color>
+    <color name="danger">#B3261E</color>
+    <color name="white">#FFFFFF</color>
+</resources>
